@@ -2,6 +2,8 @@ ru\example\instruments\model\RegistrationForm.class
 ru\example\instruments\MusicalInstrumentsApplication.class
 ru\example\instruments\config\AdminInitializer.class
 ru\example\instruments\web\AuthController.class
+ru\example\instruments\client\RestClientDemo$3.class
+ru\example\instruments\api\ApiExceptionHandler.class
 ru\example\instruments\web\InstrumentController.class
 ru\example\instruments\repository\MusicalInstrumentRepository.class
 ru\example\instruments\model\MusicalInstrument.class
@@ -9,6 +11,10 @@ ru\example\instruments\model\AppUser.class
 ru\example\instruments\repository\UserRepository.class
 ru\example\instruments\config\SecurityConfig.class
 ru\example\instruments\service\UserService.class
+ru\example\instruments\client\RestClientDemo$1.class
+ru\example\instruments\client\RestClientDemo$2.class
+ru\example\instruments\client\RestClientDemo.class
 ru\example\instruments\service\MusicalInstrumentService.class
 ru\example\instruments\web\InstrumentController$1.class
+ru\example\instruments\api\InstrumentRestController.class
 ru\example\instruments\web\HomeController.class

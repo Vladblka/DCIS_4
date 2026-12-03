@@ -47,6 +47,13 @@ public class InstrumentController {
         return "instruments/list";
     }
 
+
+    @GetMapping("/{id:\\d+}")
+    public String view(@PathVariable long id, Model model) {
+        model.addAttribute("instrument", findOrThrow(id));
+        return "instruments/view";
+    }
+
     @GetMapping("/new")
     public String addForm(Model model) {
         model.addAttribute("instrument", new MusicalInstrument());

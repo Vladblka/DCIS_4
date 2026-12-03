@@ -20,7 +20,6 @@ public class UserService implements UserDetailsService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    /** Spring Security вызывает этот метод при входе пользователя. */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         AppUser user = repository.findByUsername(username)
@@ -31,7 +30,6 @@ public class UserService implements UserDetailsService {
                 .build();
     }
 
-    /** Регистрирует нового пользователя с ролью USER и хеширует пароль. */
     @Transactional
     public void register(String username, String rawPassword) {
         repository.save(username, passwordEncoder.encode(rawPassword), AppUser.ROLE_USER);

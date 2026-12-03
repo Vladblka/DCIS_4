@@ -10,7 +10,8 @@
     <div class="page-head">
         <div>
             <h1>Все записи</h1>
-            <p class="hint">Таблица музыкальных инструментов, сохранённых в базе данных.</p>
+            <p class="hint">Таблица музыкальных инструментов, сохранённых в базе данных.
+                Нажмите на название, чтобы открыть запись.</p>
         </div>
         <a sec:authorize="hasRole('ADMIN')" class="btn btn-primary" th:href="@{/instruments/new}">+ Добавить запись</a>
     </div>
@@ -33,7 +34,7 @@
                 <tbody>
                 <tr th:each="item : ${instruments}">
                     <td th:text="${item.id}">1</td>
-                    <td th:text="${item.name}">Stratocaster</td>
+                    <td><a th:href="@{/instruments/{id}(id=${item.id})}" th:text="${item.name}">Stratocaster</a></td>
                     <td th:text="${item.brand}">Fender</td>
                     <td th:text="${item.instrumentType}">гитара</td>
                     <td th:text="${item.material}">ольха</td>

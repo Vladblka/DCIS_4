@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/common :: head('Просмотр записи')}"></head>
+<body>
+<header th:replace="~{fragments/common :: header}"></header>
+<div th:replace="~{fragments/common :: alerts}"></div>
+
+<main class="container narrow">
+    <div class="card">
+        <h1>Запись №<span th:text="${instrument.id}">1</span></h1>
+        <p class="hint">Подробные сведения о музыкальном инструменте.</p>
+
+        <dl class="details">
+            <dt>Название</dt>
+            <dd th:text="${instrument.name}">Stratocaster</dd>
+            <dt>Бренд</dt>
+            <dd th:text="${instrument.brand}">Fender</dd>
+            <dt>Тип</dt>
+            <dd th:text="${instrument.instrumentType}">гитара</dd>
+            <dt>Материал</dt>
+            <dd th:text="${instrument.material}">ольха</dd>
+            <dt>Цена</dt>
+            <dd th:text="${#numbers.formatDecimal(instrument.price, 1, 2)}">85 000,50</dd>
+            <dt>Количество</dt>
+            <dd th:text="${instrument.quantity}">3</dd>
+        </dl>
+
+        <div class="form-actions">
+            <a class="btn" th:href="@{/instruments}">К списку</a>
+            <a sec:authorize="hasRole('ADMIN')" class="btn btn-primary"
+               th:href="@{/instruments/{id}/edit(id=${instrument.id})}">Изменить</a>
+            <a sec:authorize="hasRole('ADMIN')" class="btn btn-danger"
+               th:href="@{/instruments/{id}/delete(id=${instrument.id})}">Удалить</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
